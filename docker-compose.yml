@@ -2,7 +2,9 @@ version: '3.8'
 
 services:
   api-gateway:
-    build: ./api-gateway
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
     ports:
       - "8080:8080"
     environment:
@@ -23,7 +25,9 @@ services:
       - shopsphere-network
 
   product-service:
-    build: ./product-service
+    build:
+      context: .
+      dockerfile: product-service/Dockerfile
     ports:
       - "8081:8081"
     environment:
@@ -39,7 +43,9 @@ services:
       - shopsphere-network
 
   order-service:
-    build: ./order-service
+    build:
+      context: .
+      dockerfile: order-service/Dockerfile
     ports:
       - "8082:8082"
     environment:
@@ -55,7 +61,9 @@ services:
       - shopsphere-network
 
   user-service:
-    build: ./user-service
+    build:
+      context: .
+      dockerfile: user-service/Dockerfile
     ports:
       - "8083:8083"
     environment:
@@ -70,7 +78,9 @@ services:
       - shopsphere-network
 
   cart-service:
-    build: ./cart-service
+    build:
+      context: .
+      dockerfile: cart-service/Dockerfile
     ports:
       - "8084:8084"
     environment:
@@ -84,7 +94,9 @@ services:
       - shopsphere-network
 
   payment-service:
-    build: ./payment-service
+    build:
+      context: .
+      dockerfile: payment-service/Dockerfile
     ports:
       - "8085:8085"
     environment:
@@ -99,7 +111,9 @@ services:
       - shopsphere-network
 
   shipping-service:
-    build: ./shipping-service
+    build:
+      context: .
+      dockerfile: shipping-service/Dockerfile
     ports:
       - "8086:8086"
     environment:
@@ -113,7 +127,9 @@ services:
       - shopsphere-network
 
   notification-service:
-    build: ./notification-service
+    build:
+      context: .
+      dockerfile: notification-service/Dockerfile
     ports:
       - "8087:8087"
     environment:
@@ -129,7 +145,9 @@ services:
       - shopsphere-network
 
   review-service:
-    build: ./review-service
+    build:
+      context: .
+      dockerfile: review-service/Dockerfile
     ports:
       - "8088:8088"
     environment:

@@ -1,19 +1,23 @@
-FROM eclipse-temurin:17-jdk-alpine as build
+FROM eclipse-temurin:17-jdk-alpine AS build
+
 WORKDIR /workspace/app
 
-COPY mvnw .
-COPY .mvn .mvn
-COPY pom.xml .
-COPY src src
+COPY . .
 
-RUN ./mvnw install -DskipTests
-RUN mkdir -p target/dependency && (cd target/dependency; jar -xf ../*.jar)
+RUN ./mvnw -pl order-service -am clean package -DskipTests
+
+RUN mkdir -p order-service/target/dependency && \
+    cd order-service/target/dependency && \
+    jar -xf ../*.jar
 
 FROM eclipse-temurin:17-jre-alpine
-VOLUME /tmp
-ARG DEPENDENCY=/workspace/app/target/dependency
-COPY --from=build ${DEPENDENCY}/BOOT-INF/lib /app/lib
-COPY --from=build ${DEPENDENCY}/META-INF /app/META-INF
-COPY --from=build ${DEPENDENCY}/BOOT-INF/classes /app
-COPY --from=build /workspace/app/target/*.jar app.jar
-ENTRYPOINT ["java","-cp","app:app/lib/*","com.shopsphere.order.OrderServiceApplication"] 
+
+WORKDIR /app
+
+ARG DEPENDENCY=/workspace/app/order-service/target/dependency
+
+COPY --from=build ${DEPENDENCY}/BOOT-INF/lib ./lib
+COPY --from=build ${DEPENDENCY}/META-INF ./META-INF
+COPY --from=build ${DEPENDENCY}/BOOT-INF/classes ./
+
+ENTRYPOINT ["java", "-cp", ".:lib/*", "com.shopsphere.order.OrderServiceApplication"]
