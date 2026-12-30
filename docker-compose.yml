@@ -1,6 +1,20 @@
+
 version: '3.8'
 
 services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: shopsphere-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - shopsphere-network
+    restart: unless-stopped
+
   api-gateway:
     build:
       context: .
@@ -137,7 +151,6 @@ services:
       - SPRING_DATA_MONGODB_USERNAME=root
       - SPRING_DATA_MONGODB_PASSWORD=root
       - SPRING_DATA_MONGODB_AUTHENTICATIONDATABASE=admin
-      - REDIS_HOST=redis
     depends_on:
       - mongodb
       - redis
