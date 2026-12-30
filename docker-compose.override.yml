@@ -1,0 +1,41 @@
+services:
+  user-service:
+    environment:
+      - SPRING_DATA_MONGODB_USERNAME=root
+      - SPRING_DATA_MONGODB_PASSWORD=root
+      - SPRING_DATA_MONGODB_AUTHENTICATIONDATABASE=admin
+  product-service:
+    environment:
+      - SPRING_DATA_MONGODB_USERNAME=root
+      - SPRING_DATA_MONGODB_PASSWORD=root
+      - SPRING_DATA_MONGODB_AUTHENTICATIONDATABASE=admin
+  order-service:
+    environment:
+      - SPRING_DATA_MONGODB_USERNAME=root
+      - SPRING_DATA_MONGODB_PASSWORD=root
+      - SPRING_DATA_MONGODB_AUTHENTICATIONDATABASE=admin
+  cart-service:
+    environment:
+      - SPRING_DATA_MONGODB_USERNAME=root
+      - SPRING_DATA_MONGODB_PASSWORD=root
+      - SPRING_DATA_MONGODB_AUTHENTICATIONDATABASE=admin
+  payment-service:
+    environment:
+      - SPRING_DATA_MONGODB_USERNAME=root
+      - SPRING_DATA_MONGODB_PASSWORD=root
+      - SPRING_DATA_MONGODB_AUTHENTICATIONDATABASE=admin
+  shipping-service:
+    environment:
+      - SPRING_DATA_MONGODB_USERNAME=root
+      - SPRING_DATA_MONGODB_PASSWORD=root
+      - SPRING_DATA_MONGODB_AUTHENTICATIONDATABASE=admin
+  notification-service:
+    environment:
+      - SPRING_DATA_MONGODB_USERNAME=root
+      - SPRING_DATA_MONGODB_PASSWORD=root
+      - SPRING_DATA_MONGODB_AUTHENTICATIONDATABASE=admin
+  review-service:
+    environment:
+      - SPRING_DATA_MONGODB_USERNAME=root
+      - SPRING_DATA_MONGODB_PASSWORD=root
+      - SPRING_DATA_MONGODB_AUTHENTICATIONDATABASE=admin
